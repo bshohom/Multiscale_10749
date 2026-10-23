@@ -248,6 +248,84 @@ CHECKS = [
 ]
 
 
+# ----------------------------------------------------------------------------
+# Design checks: properties the spiral kernel (spiral.chiral_kernel) is built
+# to have. Update these if the kernel design changes.
+# ----------------------------------------------------------------------------
+
+def _xy(size):
+    c = (size - 1) / 2
+    y, x = torch.meshgrid(c - torch.arange(size, dtype=torch.float64),
+                          torch.arange(size, dtype=torch.float64) - c, indexing="ij")
+    return x, y
+
+
+def check_design_max_abs_is_one(ctx):
+    m = ctx["kernel"].abs().max().item()
+    assert m == 1.0, f"max |value| = {m!r}, expected exactly 1"
+
+
+def check_design_zero_sum(ctx):
+    k = ctx["kernel"].double()
+    s, scale = k.sum().item(), k.abs().sum().item()
+    assert abs(s) <= 1e-12 * scale, f"sum = {s:.3e} (sum|K| = {scale:.3e})"
+
+
+def check_design_symmetry(ctx):
+    k = ctx["kernel"]
+    assert torch.equal(torch.rot90(k), k), "not invariant under 90-degree rotation"
+    for name, mirrored in [("left-right", k.flip(1)), ("up-down", k.flip(0)),
+                           ("main diagonal", k.T), ("anti-diagonal", torch.rot90(k, 2).T)]:
+        assert torch.equal(mirrored, -k), f"{name} mirror is not exactly -K"
+
+
+def check_design_polynomials(ctx):
+    # Zero response to every polynomial trend up to cubic; the first surviving
+    # moment is the four-fold twist xy(x^2 - y^2).
+    k = ctx["kernel"].double()
+    x, y = _xy(ctx["size"])
+    for p in range(4):
+        for q in range(4 - p):
+            m = (k * x**p * y**q).sum().item()
+            scale = (k.abs() * x.abs() ** p * y.abs() ** q).sum().item()
+            assert abs(m) <= 1e-9 * scale, f"moment x^{p} y^{q} = {m:.3e} (scale {scale:.3e})"
+    twist = (k * x * y * (x**2 - y**2)).sum().item()
+    assert twist != 0, "four-fold twist moment is 0: kernel is degenerate"
+    ctx["notes"].append(f"twist moment sum K·xy(x²-y²) = {twist:+.4g}")
+
+
+def check_design_uniform_field(ctx):
+    # Uniform input -> zero output everywhere, borders included, with reflect padding.
+    k = ctx["size"]
+    layer = make_layer(ctx, padding_mode="reflect")
+    x = torch.full((1, 1, k + 5, k + 9), 3.7, dtype=torch.float64, device=ctx["device"])
+    with torch.no_grad():
+        out = layer(x)
+    bound = 1e-9 * 3.7 * ctx["kernel"].double().abs().sum().item()
+    assert out.abs().max().item() <= bound, f"max |output| = {out.abs().max().item():.3e}"
+
+
+def check_design_chirality(ctx):
+    # Opposite-handed four-armed spirals give equal and opposite responses.
+    from spiral import four_arm, log_spiral_kernel
+
+    k = ctx["kernel"].double()
+    arms = four_arm(log_spiral_kernel(ctx["size"]).double())
+    a, b = (k * arms).sum().item(), (k * arms.flip(1)).sum().item()
+    assert a < 0 < b and abs(a + b) <= 1e-9 * abs(a), f"responses {a:+.4g} / {b:+.4g}"
+    ctx["notes"].append(f"response to one-hot spiral: original {a:+.4g}, mirrored {b:+.4g}")
+
+
+DESIGN_CHECKS = [
+    check_design_max_abs_is_one,
+    check_design_zero_sum,
+    check_design_symmetry,
+    check_design_polynomials,
+    check_design_uniform_field,
+    check_design_chirality,
+]
+
+
 def describe_kernel(kernel: torch.Tensor) -> str:
     """Informational properties (not pass/fail) -- compare with what you expect."""
     k = kernel.double()
@@ -280,12 +358,12 @@ def run_checks(size, flip, padding, method, device) -> bool:
     ctx = dict(kernel=kernel, size=size, flip=flip, padding=padding, method=method,
                device=device, notes=[])
     ok = True
-    for check in CHECKS:
+    for check in CHECKS + DESIGN_CHECKS:
         name = check.__name__.removeprefix("check_")
         t0 = time.perf_counter()
         try:
             check(ctx)
-            print(f"  [PASS] {name:<26} ({time.perf_counter() - t0:.2f}s)")
+            print(f"  [PASS] {name:<28} ({time.perf_counter() - t0:.2f}s)")
         except Exception as e:
             ok = False
             print(f"  [FAIL] {name}: {type(e).__name__}: {e}")
@@ -437,7 +515,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--sizes", type=int, nargs="+", default=[129, 257], help="odd kernel sizes to test")
     parser.add_argument("--flip", action="store_true", help="true convolution (flip kernel 180 deg)")
-    parser.add_argument("--padding", default="zeros", choices=["zeros", "reflect", "replicate", "circular"])
+    parser.add_argument("--padding", default="reflect", choices=["zeros", "reflect", "replicate", "circular"])
     parser.add_argument("--method", default="auto", choices=["auto", "direct", "fft"])
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--benchmark", action="store_true", help="time direct vs FFT")

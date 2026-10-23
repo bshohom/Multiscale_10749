@@ -31,15 +31,13 @@ FFT_THRESHOLD = 31  # "auto" uses FFT for kernels at least this large
 def build_kernel(size: int) -> torch.Tensor:
     """Return the custom (size x size) kernel as a 2D float tensor.
 
-    TODO: replace this body with your custom kernel. The placeholder below is
-    a normalized Gaussian (sigma = size / 6) so the harness runs out of the box.
+    Currently the four-armed, mirror-subtracted golden log-spiral kernel with
+    radius-scaled exponential decay; see spiral.chiral_kernel.
     """
+    from spiral import chiral_kernel  # local import: spiral imports validate_size from here
+
     validate_size(size)
-    sigma = size / 6.0
-    ax = torch.arange(size, dtype=torch.float32) - size // 2
-    g = torch.exp(-(ax**2) / (2 * sigma**2))
-    k = torch.outer(g, g)
-    return k / k.sum()
+    return chiral_kernel(size)
 
 
 def validate_size(size: int) -> None:
@@ -89,7 +87,7 @@ class KernelConv2d(nn.Module):
         kernel: (k, k) tensor, k odd.
         channels: number of input channels; the kernel is applied depthwise,
             so channels never mix.
-        padding_mode: one of "zeros", "reflect", "replicate", "circular".
+        padding_mode: one of "zeros", "reflect" (default), "replicate", "circular".
             "reflect" needs H, W > k // 2; "circular" needs H, W >= k // 2.
         flip: if True, rotate the kernel 180 degrees so the op is a true
             convolution rather than PyTorch's cross-correlation.
@@ -104,7 +102,7 @@ class KernelConv2d(nn.Module):
         self,
         kernel: torch.Tensor,
         channels: int = 1,
-        padding_mode: str = "zeros",
+        padding_mode: str = "reflect",
         flip: bool = False,
         trainable: bool = False,
         method: str = "auto",
