@@ -1,0 +1,11 @@
+2026-10-23 00:12:00,273 main: run baselines-20261023-000644/next_layer_cnn-w32-d4: next_layer on cuda, 10 -> 2 channels, 77090 params, 4096 train / 512 val samples
+2026-10-23 00:12:03,786 runners.trainer: epoch 1/10  lr 1.00e-03  train loss 0.0346  val loss 0.0260  val rmse 0.1612  (naive 0.1964, skill 0.326)
+2026-10-23 00:12:06,472 runners.trainer: epoch 2/10  lr 9.76e-04  train loss 0.0239  val loss 0.0251  val rmse 0.1583  (naive 0.1964, skill 0.350)
+2026-10-23 00:12:09,155 runners.trainer: epoch 3/10  lr 9.05e-04  train loss 0.0220  val loss 0.0229  val rmse 0.1515  (naive 0.1964, skill 0.405)
+2026-10-23 00:12:11,837 runners.trainer: epoch 4/10  lr 7.94e-04  train loss 0.0211  val loss 0.0242  val rmse 0.1557  (naive 0.1964, skill 0.371)
+2026-10-23 00:12:14,496 runners.trainer: epoch 5/10  lr 6.55e-04  train loss 0.0203  val loss 0.0223  val rmse 0.1493  (naive 0.1964, skill 0.422)
+2026-10-23 00:12:17,183 runners.trainer: epoch 6/10  lr 5.00e-04  train loss 0.0196  val loss 0.0216  val rmse 0.1471  (naive 0.1964, skill 0.439)
+2026-10-23 00:12:19,852 runners.trainer: epoch 7/10  lr 3.45e-04  train loss 0.0186  val loss 0.0210  val rmse 0.1448  (naive 0.1964, skill 0.456)
+2026-10-23 00:12:22,531 runners.trainer: epoch 8/10  lr 2.06e-04  train loss 0.0182  val loss 0.0208  val rmse 0.1443  (naive 0.1964, skill 0.460)
+2026-10-23 00:12:25,204 runners.trainer: epoch 9/10  lr 9.55e-05  train loss 0.0181  val loss 0.0203  val rmse 0.1427  (naive 0.1964, skill 0.472)
+2026-10-23 00:12:27,886 runners.trainer: epoch 10/10  lr 2.45e-05  train loss 0.0177  val loss 0.0204  val rmse 0.1427  (naive 0.1964, skill 0.472)

@@ -1,0 +1,15 @@
+# Early-fit baselines: small and larger CNNs and FNOs on each level-prediction task.
+# The numbers to beat are val/naive_rmse (val/skill > 0) and, later, the spiral front end runs.
+#   python main.py config/ablation_baselines.yaml
+base: base.yaml
+name: baselines
+
+train: {epochs: 10}
+
+sweep:
+  task.name: [interlayer, next_layer, masked_layer]
+  model:
+    - {tag: cnn-w32-d4, name: cnn, width: 32, depth: 4, kernel_size: 3}
+    - {tag: cnn-w64-d8, name: cnn, width: 64, depth: 8, kernel_size: 3}
+    - {tag: fno-w32-m12, name: fno, width: 32, depth: 4, modes: 12}
+    - {tag: fno-w64-m24, name: fno, width: 64, depth: 4, modes: 24}

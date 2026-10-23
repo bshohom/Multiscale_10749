@@ -1,0 +1,57 @@
+# pip equivalent of environment.yaml (the "multiscale" conda env), pinned to
+# the versions in that env. For use WITHOUT conda, in a plain venv on Python 3.12:
+#
+#   py -3.12 -m venv .venv          (Linux/macOS: python3.12 -m venv .venv)
+#   .venv\Scripts\activate          (Linux/macOS: source .venv/bin/activate)
+#   pip install -r requirements.txt
+#
+# Do not pip-install this into the conda env: mixing pip's torchvision with
+# conda-forge libraries breaks Pillow/pyproj on Windows (see environment.yaml).
+#
+# PyTorch: the +cu130 builds below come from PyTorch's index and need an NVIDIA
+# GPU. For CPU-only machines (or macOS), drop the "+cu130" suffixes.
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+# PyTorch
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+
+# Core numerics / data
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.0.6
+pyarrow==25.0.0
+
+# Gridded weather data: NetCDF, GRIB2 (GFS/HRRR), Zarr, lazy/chunked arrays
+xarray==2026.9.0
+dask==2026.8.0
+netCDF4==1.7.4
+h5netcdf==1.8.1
+zarr==3.4.1
+cfgrib==0.9.15.1
+eccodes==2.50.0
+
+# Fetching NOAA data (NOAA Open Data on AWS/GCS, NCEI, model archives)
+fsspec==2026.9.0
+s3fs==2026.9.0
+gcsfs==2026.10.1
+requests==2.34.2
+herbie-data==2026.9.2
+
+# Meteorology + geospatial
+metpy==1.7.1
+cartopy==0.26.0
+
+# ML utilities
+scikit-learn==1.9.1
+tensorboard==2.21.0
+tqdm==4.70.1
+pyyaml==6.0.3
+wandb==0.30.0
+
+# Plotting / notebooks / testing
+matplotlib==3.11.2
+jupyterlab==4.6.4
+ipykernel==7.4.0
+ipywidgets==8.1.9
+pytest==9.1.1

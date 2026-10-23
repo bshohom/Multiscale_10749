@@ -1,0 +1,13 @@
+# Same backbones with and without the spiral filter bank (model/heuristics.py) in front.
+#   python main.py config/spiral_frontend.yaml
+base: base.yaml
+name: spiral
+
+train: {epochs: 10}
+
+sweep:
+  model:
+    - {tag: cnn, name: cnn, width: 32, depth: 4}
+    - {tag: cnn-spiral, name: cnn, width: 32, depth: 4, frontend: {name: spiral, sigmas: [2, 4, 8]}}
+    - {tag: fno, name: fno, width: 32, depth: 4, modes: 12}
+    - {tag: fno-spiral, name: fno, width: 32, depth: 4, modes: 12, frontend: {name: spiral, sigmas: [2, 4, 8]}}

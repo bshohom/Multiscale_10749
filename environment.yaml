@@ -1,0 +1,61 @@
+# "multiscale" conda env for the 10749 HRRR multiscale project.
+# Source of truth; requirements.txt is the pip-only fallback.
+#
+#   mamba env create -f environment.yaml
+#   conda activate multiscale
+#
+# GPU: conda-forge's CUDA 13 PyTorch build. Needs NVIDIA driver >= 580
+# (dev machine: 595.99, CUDA 13.2). Everything comes from conda-forge, so
+# don't pip-install into this env.
+name: multiscale
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+
+  # PyTorch (CUDA 13)
+  - cuda-version=13
+  - pytorch=2.14.1=cuda13*
+  - torchvision=0.29.1=cuda13*
+
+  # Core numerics / data
+  - numpy=2.5.4
+  - scipy=1.18.1
+  - pandas=3.0.6
+  - pyarrow=25.0.0
+
+  # Gridded weather data: NetCDF, GRIB2 (GFS/HRRR), Zarr, lazy/chunked arrays
+  - xarray=2026.9.0
+  - dask=2026.8.0
+  - netcdf4=1.7.4
+  - h5netcdf=1.8.1
+  - zarr=3.4.1
+  - cfgrib=0.9.15.1
+  - eccodes=2.50.0     # also provides grib_ls / grib_dump
+  - wgrib2
+
+  # Fetching NOAA data
+  - fsspec=2026.9.0
+  - s3fs=2026.9.0
+  - gcsfs=2026.10.1
+  - requests=2.34.2
+  - herbie-data=2026.9.2
+
+  # Meteorology + geospatial
+  - metpy=1.7.1
+  - cartopy=0.26.0
+
+  # ML utilities
+  - scikit-learn=1.9.1
+  - tensorboard=2.21.0
+  - tqdm=4.70.1
+  - pyyaml=6.0.3
+  - wandb=0.30.0
+
+  # Plotting / notebooks / testing
+  - matplotlib=3.11.2
+  - jupyterlab=4.6.4
+  - ipykernel=7.4.0
+  - ipywidgets=8.1.9
+  - pytest=9.1.1

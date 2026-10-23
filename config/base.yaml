@@ -1,0 +1,49 @@
+# Shared settings. Other configs start with `base: base.yaml` and override only what they change.
+# Paths are relative to the repo root.
+name: base
+seed: 0
+
+data:
+  gribs: ["data/raw/*wrfnat*.grib2", "*wrfnat*.grib2"]   # globs; every match becomes one cached sample source
+  cache_dir: data/cache
+  variables: [u, v]        # shortNames on level_type, or derived (data/derived.py): wspd, vort, div
+  level_type: hybrid
+  level_range: [1, 50]     # inclusive. 1 ~ 10 m AGL, 20 ~ 6 km, 30 ~ 10.8 km, 50 = model top (~27 km)
+  region: conus            # name in data/regions.py, or {lat: [lo, hi], lon: [lo, hi]}
+  patch: 128               # px (3 km each)
+  tile: 256                # train/val split unit (px); patches never cross tiles
+  val_fraction: 0.2
+  train_samples: 4096      # random patches per epoch
+  val_samples: 512         # fixed patches
+
+task:
+  name: interlayer         # interlayer | next_layer | masked_layer (data/tasks.py)
+  window: 3                # consecutive levels per sample, target included
+  residual: true           # model predicts a correction to the naive baseline (data/tasks.naive_fill)
+
+model:
+  name: cnn                # cnn | fno (model/); add `frontend: {name: spiral, ...}` for heuristic filters
+  width: 32
+  depth: 4
+  kernel_size: 3
+
+loss: {mse: 1.0}           # weighted sum of loss/LOSSES, e.g. {mse: 1.0, spectral: 0.1}
+
+optim: {name: AdamW, lr: 1.0e-3, weight_decay: 1.0e-4}
+scheduler: {name: CosineAnnealingLR}
+
+train:
+  epochs: 20
+  batch_size: 16
+  num_workers: 4
+  amp: true                # bf16 autocast on CUDA
+  grad_clip: 1.0
+
+wandb:
+  project: multiscale-hrrr
+  entity: null             # null = your default W&B entity
+  mode: online             # online | offline | disabled
+
+paths:
+  logs: logs
+  runs: runs
