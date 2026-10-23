@@ -71,7 +71,7 @@ conda route avoids this problem completely.
 
 All the other pins (numpy 2.5.4 through pytest 9.1.1) were checked and exist on PyPI.
 
-## 3. Recommended route: a conda env built from `environment.yml`
+## 3. Recommended route: a conda env built from `environment.yaml`
 
 conda-forge has every weather/geo package at the exact pinned versions (checked: xarray 2026.9.0,
 cfgrib 0.9.15.1, eccodes 2.50.0, metpy 1.7.1, cartopy 0.26.0, herbie-data 2026.9.2, netcdf4 1.7.4,
@@ -131,7 +131,7 @@ tensorboard may differ slightly on conda-forge, so loosen any pin the solver rej
 Build and verify (when ready):
 
 ```bash
-mamba env create -f environment.yml
+mamba env create -f environment.yaml
 conda activate multiscale
 python -m cfgrib selfcheck
 python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name())"
@@ -142,7 +142,7 @@ Budget roughly 6–10 GB of disk for the env (mostly CUDA libraries).
 
 ## 4. Keeping the two files in sync
 
-Treat `environment.yml` as the source of truth. Treat `requirements.txt` as the fallback for
+Treat `environment.yaml` as the source of truth. Treat `requirements.txt` as the fallback for
 machines without conda. After a successful build, regenerate the exact pins from the env with
 `conda list -n multiscale` rather than by hand.
 

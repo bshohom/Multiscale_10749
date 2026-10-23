@@ -1,12 +1,21 @@
 # "multiscale" conda env for the 10749 HRRR multiscale project.
 # Source of truth; requirements.txt is the pip-only fallback.
 #
-#   mamba env create -f environment.yaml
+#   mamba env create -f environment.yaml     (or: conda env create -f environment.yaml)
 #   conda activate multiscale
+#
+# Update an existing env after editing this file:
+#   conda env update -f environment.yaml --prune
 #
 # GPU: conda-forge's CUDA 13 PyTorch build. Needs NVIDIA driver >= 580
 # (dev machine: 595.99, CUDA 13.2). Everything comes from conda-forge, so
 # don't pip-install into this env.
+#
+# In particular, keep PyTorch on conda-forge, NOT the PyTorch pip index: on
+# Windows the pip torchvision wheel bundles its own zlib/libjpeg/libpng/libwebp
+# DLLs, which break conda-forge's Pillow and pyproj (so cartopy and Herbie too)
+# with "DLL load failed ... The operating system cannot run %1" whenever
+# torchvision is imported first.
 name: multiscale
 channels:
   - conda-forge
@@ -33,7 +42,8 @@ dependencies:
   - zarr=3.4.1
   - cfgrib=0.9.15.1
   - eccodes=2.50.0     # also provides grib_ls / grib_dump
-  - wgrib2
+  # - wgrib2           # optional NOAA CLI; no Windows build on conda-forge, so not listed.
+  #                      Linux/macOS: conda install -n multiscale -c conda-forge wgrib2
 
   # Fetching NOAA data
   - fsspec=2026.9.0
