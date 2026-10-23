@@ -1,0 +1,30 @@
+reading 894 samples from s3://sevir ...
+{'severe': 400, 'nonsevere': 400, 'random': 400} | dates: 455 (182 test) | samples dev/test: 729/471
+
+Dev selection (severe vs nonsevere, date-grouped 5-fold CV x 10):
+    variant  auc_mean  auc_sd  gain_vs_baselines  folds_better
+ v2/p95_128     0.787   0.043              0.005         0.640
+ v1/p95_128     0.787   0.043              0.004         0.600
+v2h/p95_128     0.786   0.043              0.003         0.620
+  baselines     0.783   0.043              0.000         0.000
+  v2/centre     0.771   0.047             -0.012         0.300
+  v1/centre     0.770   0.045             -0.013         0.340
+  v1/max_32     0.768   0.040             -0.015         0.140
+  v2/max_32     0.768   0.041             -0.015         0.140
+ v2h/centre     0.760   0.048             -0.023         0.160
+ v2h/max_32     0.759   0.040             -0.023         0.020
+-> selected v2/p95_128
+
+Held-out test (fit on dev dates, scored once):
+  severe vs nonsevere  (n=299, 150 severe, 138 dates)
+    baselines (6 features)       AUC 0.696 [0.633, 0.759]   vs baselines +0.000 [+0.000, +0.000]
+    spiral only (10)             AUC 0.705 [0.640, 0.768]   vs baselines +0.008 [-0.038, +0.053]
+    baselines + spiral (16)      AUC 0.714 [0.652, 0.776]   vs baselines +0.018 [-0.001, +0.037]
+    baselines + learned spiral   AUC 0.706 [0.643, 0.769]   vs baselines +0.009 [-0.014, +0.034]
+  severe vs random  (n=322, 150 severe, 154 dates)
+    baselines (6 features)       AUC 0.905 [0.868, 0.938]   vs baselines +0.000 [+0.000, +0.000]
+    spiral only (10)             AUC 0.865 [0.818, 0.906]   vs baselines -0.040 [-0.072, -0.011]
+    baselines + spiral (16)      AUC 0.910 [0.873, 0.941]   vs baselines +0.004 [-0.003, +0.012]
+    baselines + learned spiral   AUC 0.909 [0.873, 0.942]   vs baselines +0.004 [-0.004, +0.013]
+
+outputs in C:\Users\Emma\Courses\10749\10749_project\Multiscale_10749\experiments\outputs
