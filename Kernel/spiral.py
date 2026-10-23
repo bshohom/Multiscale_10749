@@ -190,3 +190,22 @@ def chiral_kernel(size, decay="scaled", length=2.0, alpha=0.25, **spiral_kwargs)
     k4 = four_arm(arm)
     k = k4.flip(1) - k4
     return (k / k.abs().max()).float()
+
+
+# ----------------------------------------------------------------------------
+# Single-arm, mirror-subtracted kernel (no four-fold rotation sum)
+# ----------------------------------------------------------------------------
+
+def mirror_kernel(size, decay="scaled", length=2.0, alpha=0.25, **spiral_kwargs) -> torch.Tensor:
+    """mirror(arm) - arm, divided by its max |value|; arm = exp_decay_kernel(...).
+
+    Without the four-fold sum the kernel keeps every angular harmonic that is odd under the
+    left-right mirror (cos m*theta for odd m, sin m*theta for even m >= 2, theta from the +x axis).
+    It still sums to exactly 0 (uniform field -> 0) and is still blind to anything that equals its
+    own mirror image, including every axisymmetric pattern. Unlike chiral_kernel it has a non-zero
+    first moment in x, so it responds to linear trends along x.
+    """
+    arm = exp_decay_kernel(size, decay=decay, length=length, alpha=alpha, dtype=torch.float64,
+                           **spiral_kwargs)
+    k = arm.flip(1) - arm
+    return (k / k.abs().max()).float()
