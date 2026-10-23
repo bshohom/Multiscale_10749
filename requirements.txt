@@ -1,13 +1,12 @@
-# pip equivalent of environment.yml (the "multiscale" conda env), pinned to
-# the versions in that env. For use WITHOUT conda, in a plain venv on Python
-# 3.12 (matches the conda env) or 3.13 (also tested):
+# pip equivalent of environment.yaml (the "multiscale" conda env), pinned to
+# the versions in that env. For use WITHOUT conda, in a plain venv on Python 3.12:
 #
 #   py -3.12 -m venv .venv          (Linux/macOS: python3.12 -m venv .venv)
 #   .venv\Scripts\activate          (Linux/macOS: source .venv/bin/activate)
 #   pip install -r requirements.txt
 #
 # Do not pip-install this into the conda env: mixing pip's torchvision with
-# conda-forge libraries breaks Pillow/pyproj on Windows (see environment.yml).
+# conda-forge libraries breaks Pillow/pyproj on Windows (see environment.yaml).
 #
 # PyTorch: the +cu130 builds below come from PyTorch's index and need an NVIDIA
 # GPU. For CPU-only machines (or macOS), drop the "+cu130" suffixes.
@@ -48,6 +47,7 @@ scikit-learn==1.9.1
 tensorboard==2.21.0
 tqdm==4.70.1
 pyyaml==6.0.3
+wandb==0.30.0
 
 # Plotting / notebooks / testing
 matplotlib==3.11.2

@@ -1,0 +1,21 @@
+# Minutes-long check that data -> model -> loss -> trainer runs end to end; no W&B upload.
+#   python main.py config/smoke.yaml
+base: base.yaml
+name: smoke
+
+data:
+  region: great_plains
+  level_range: [1, 10]
+  patch: 64
+  tile: 128
+  train_samples: 256
+  val_samples: 64
+
+train: {epochs: 2, num_workers: 2}
+wandb: {mode: disabled}
+
+sweep:
+  model:
+    - {tag: cnn, name: cnn, width: 16, depth: 2}
+    - {tag: fno, name: fno, width: 16, depth: 2, modes: 8}
+    - {tag: cnn-spiral, name: cnn, width: 16, depth: 2, frontend: {name: spiral, sigmas: [2, 4]}}

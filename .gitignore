@@ -1,0 +1,19 @@
+# Raw model data (HRRR wrfnat files are ~670 MB each; GitHub rejects files >100 MB)
+*.grib2
+*.grib2.*.idx
+*.idx
+*.nc
+data/raw/
+data/cache/
+
+# Training outputs: W&B + text logs, checkpoints (folders kept via .gitkeep)
+# Training outputs: commit text logs and run configs; W&B has the rest
+logs/*/wandb/
+*.pt
+
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
