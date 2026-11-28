@@ -1,6 +1,10 @@
 # Multiscale_10749
 Project repo for work on 10749 scientific computing project. 
 
+**Current direction (final report):** storm nowcasting on SEVIR, classical optical-flow advection vs.
+learned and structured U-Nets. Goals, baselines, hypotheses and how to run: [nowcast/README.md](nowcast/README.md).
+The HRRR material below is the original setup.
+
 ML on NOAA HRRR native-level winds: level-prediction targets, CNN/FNO baselines, and heuristic spiral
 filters to compare against them. Environment: [wiki/Environment-Setup.md](wiki/Environment-Setup.md)
 (`conda activate multiscale`). Data: [wiki/HRRR-Data.md](wiki/HRRR-Data.md).

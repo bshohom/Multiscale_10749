@@ -1,0 +1,62 @@
+unet-hermite_e60-s1: 2,168,012 params | train 2500 events (7500 windows) | val 400 events | {"family": "hermite", "widths": [32, 64, 128, 256], "down": 2, "epochs": 60, "batch": 8, "lr": 0.001, "weight_decay": 0.0001, "train_events": 2500, "val_events": 400, "test_events": 1000, "val_windows": 600, "seed": 1, "workers": 6, "tag": "_e60", "no_test": false}
+epoch   1/60  train MSE x1e3 14.371  val MSE x1e3 6.880  val CSI-M 0.2251  CSI-181 0.0161  38 s  *
+epoch   2/60  train MSE x1e3 6.347  val MSE x1e3 4.883  val CSI-M 0.2349  CSI-181 0.0078  37 s  *
+epoch   3/60  train MSE x1e3 5.514  val MSE x1e3 5.174  val CSI-M 0.2755  CSI-181 0.0603  37 s
+epoch   4/60  train MSE x1e3 4.986  val MSE x1e3 5.253  val CSI-M 0.2945  CSI-181 0.0900  37 s
+epoch   5/60  train MSE x1e3 4.676  val MSE x1e3 4.122  val CSI-M 0.2826  CSI-181 0.0460  37 s  *
+epoch   6/60  train MSE x1e3 4.539  val MSE x1e3 3.967  val CSI-M 0.2876  CSI-181 0.0644  37 s  *
+epoch   7/60  train MSE x1e3 4.563  val MSE x1e3 4.654  val CSI-M 0.2702  CSI-181 0.0385  37 s
+epoch   8/60  train MSE x1e3 4.305  val MSE x1e3 3.904  val CSI-M 0.3080  CSI-181 0.0838  37 s  *
+epoch   9/60  train MSE x1e3 4.179  val MSE x1e3 4.050  val CSI-M 0.2702  CSI-181 0.0383  37 s
+epoch  10/60  train MSE x1e3 4.038  val MSE x1e3 3.930  val CSI-M 0.3062  CSI-181 0.0970  37 s
+epoch  11/60  train MSE x1e3 3.965  val MSE x1e3 3.936  val CSI-M 0.2757  CSI-181 0.0552  37 s
+epoch  12/60  train MSE x1e3 3.810  val MSE x1e3 3.909  val CSI-M 0.3304  CSI-181 0.1183  37 s
+epoch  13/60  train MSE x1e3 3.671  val MSE x1e3 3.955  val CSI-M 0.3421  CSI-181 0.1496  37 s
+epoch  14/60  train MSE x1e3 3.579  val MSE x1e3 3.885  val CSI-M 0.3196  CSI-181 0.1179  37 s  *
+epoch  15/60  train MSE x1e3 3.427  val MSE x1e3 3.905  val CSI-M 0.3102  CSI-181 0.1049  37 s
+epoch  16/60  train MSE x1e3 3.328  val MSE x1e3 3.964  val CSI-M 0.3346  CSI-181 0.1272  37 s
+epoch  17/60  train MSE x1e3 3.188  val MSE x1e3 3.887  val CSI-M 0.3259  CSI-181 0.1122  37 s
+epoch  18/60  train MSE x1e3 3.087  val MSE x1e3 3.970  val CSI-M 0.3239  CSI-181 0.1250  37 s
+epoch  19/60  train MSE x1e3 3.005  val MSE x1e3 3.983  val CSI-M 0.3453  CSI-181 0.1512  37 s
+epoch  20/60  train MSE x1e3 2.915  val MSE x1e3 3.937  val CSI-M 0.3317  CSI-181 0.1342  37 s
+epoch  21/60  train MSE x1e3 2.833  val MSE x1e3 4.034  val CSI-M 0.3449  CSI-181 0.1492  37 s
+epoch  22/60  train MSE x1e3 2.758  val MSE x1e3 3.977  val CSI-M 0.3318  CSI-181 0.1324  37 s
+epoch  23/60  train MSE x1e3 2.703  val MSE x1e3 4.068  val CSI-M 0.3244  CSI-181 0.1185  37 s
+epoch  24/60  train MSE x1e3 2.639  val MSE x1e3 4.010  val CSI-M 0.3081  CSI-181 0.0894  37 s
+epoch  25/60  train MSE x1e3 2.587  val MSE x1e3 4.012  val CSI-M 0.3315  CSI-181 0.1330  37 s
+epoch  26/60  train MSE x1e3 2.529  val MSE x1e3 4.115  val CSI-M 0.3459  CSI-181 0.1620  37 s
+epoch  27/60  train MSE x1e3 2.478  val MSE x1e3 4.102  val CSI-M 0.3396  CSI-181 0.1530  37 s
+epoch  28/60  train MSE x1e3 2.432  val MSE x1e3 4.239  val CSI-M 0.3419  CSI-181 0.1517  37 s
+epoch  29/60  train MSE x1e3 2.389  val MSE x1e3 4.203  val CSI-M 0.3369  CSI-181 0.1445  37 s
+epoch  30/60  train MSE x1e3 2.343  val MSE x1e3 4.145  val CSI-M 0.3422  CSI-181 0.1548  37 s
+epoch  31/60  train MSE x1e3 2.309  val MSE x1e3 4.220  val CSI-M 0.3431  CSI-181 0.1586  37 s
+epoch  32/60  train MSE x1e3 2.268  val MSE x1e3 4.175  val CSI-M 0.3394  CSI-181 0.1509  37 s
+epoch  33/60  train MSE x1e3 2.231  val MSE x1e3 4.220  val CSI-M 0.3374  CSI-181 0.1468  37 s
+epoch  34/60  train MSE x1e3 2.197  val MSE x1e3 4.255  val CSI-M 0.3328  CSI-181 0.1423  37 s
+epoch  35/60  train MSE x1e3 2.169  val MSE x1e3 4.232  val CSI-M 0.3349  CSI-181 0.1465  37 s
+epoch  36/60  train MSE x1e3 2.139  val MSE x1e3 4.229  val CSI-M 0.3318  CSI-181 0.1413  37 s
+epoch  37/60  train MSE x1e3 2.109  val MSE x1e3 4.226  val CSI-M 0.3283  CSI-181 0.1352  37 s
+epoch  38/60  train MSE x1e3 2.084  val MSE x1e3 4.333  val CSI-M 0.3365  CSI-181 0.1474  37 s
+epoch  39/60  train MSE x1e3 2.057  val MSE x1e3 4.291  val CSI-M 0.3355  CSI-181 0.1448  37 s
+epoch  40/60  train MSE x1e3 2.034  val MSE x1e3 4.344  val CSI-M 0.3434  CSI-181 0.1594  37 s
+epoch  41/60  train MSE x1e3 2.013  val MSE x1e3 4.306  val CSI-M 0.3388  CSI-181 0.1521  37 s
+epoch  42/60  train MSE x1e3 1.990  val MSE x1e3 4.353  val CSI-M 0.3352  CSI-181 0.1485  37 s
+epoch  43/60  train MSE x1e3 1.971  val MSE x1e3 4.359  val CSI-M 0.3334  CSI-181 0.1454  37 s
+epoch  44/60  train MSE x1e3 1.953  val MSE x1e3 4.336  val CSI-M 0.3304  CSI-181 0.1406  37 s
+epoch  45/60  train MSE x1e3 1.937  val MSE x1e3 4.389  val CSI-M 0.3350  CSI-181 0.1474  37 s
+epoch  46/60  train MSE x1e3 1.922  val MSE x1e3 4.390  val CSI-M 0.3330  CSI-181 0.1463  37 s
+epoch  47/60  train MSE x1e3 1.908  val MSE x1e3 4.442  val CSI-M 0.3351  CSI-181 0.1498  37 s
+epoch  48/60  train MSE x1e3 1.896  val MSE x1e3 4.446  val CSI-M 0.3349  CSI-181 0.1489  36 s
+epoch  49/60  train MSE x1e3 1.884  val MSE x1e3 4.443  val CSI-M 0.3343  CSI-181 0.1480  37 s
+epoch  50/60  train MSE x1e3 1.874  val MSE x1e3 4.476  val CSI-M 0.3355  CSI-181 0.1494  37 s
+epoch  51/60  train MSE x1e3 1.866  val MSE x1e3 4.472  val CSI-M 0.3354  CSI-181 0.1494  37 s
+epoch  52/60  train MSE x1e3 1.858  val MSE x1e3 4.478  val CSI-M 0.3344  CSI-181 0.1489  37 s
+epoch  53/60  train MSE x1e3 1.852  val MSE x1e3 4.490  val CSI-M 0.3334  CSI-181 0.1479  37 s
+epoch  54/60  train MSE x1e3 1.847  val MSE x1e3 4.495  val CSI-M 0.3339  CSI-181 0.1481  37 s
+epoch  55/60  train MSE x1e3 1.842  val MSE x1e3 4.499  val CSI-M 0.3337  CSI-181 0.1485  37 s
+epoch  56/60  train MSE x1e3 1.839  val MSE x1e3 4.505  val CSI-M 0.3340  CSI-181 0.1487  37 s
+epoch  57/60  train MSE x1e3 1.837  val MSE x1e3 4.509  val CSI-M 0.3343  CSI-181 0.1493  37 s
+epoch  58/60  train MSE x1e3 1.835  val MSE x1e3 4.504  val CSI-M 0.3343  CSI-181 0.1488  37 s
+epoch  59/60  train MSE x1e3 1.834  val MSE x1e3 4.508  val CSI-M 0.3340  CSI-181 0.1486  37 s
+epoch  60/60  train MSE x1e3 1.833  val MSE x1e3 4.505  val CSI-M 0.3338  CSI-181 0.1484  37 s
+training time 36.6 min

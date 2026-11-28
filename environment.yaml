@@ -55,6 +55,8 @@ dependencies:
   # Meteorology + geospatial
   - metpy=1.7.1
   - cartopy=0.26.0
+  - pysteps=1.21.5     # optical-flow nowcasting baseline (nowcast/baselines.py); pulls in opencv
+  - h5py=3.16.0        # SEVIR HDF5 files (nowcast/data.py)
 
   # ML utilities
   - scikit-learn=1.9.1

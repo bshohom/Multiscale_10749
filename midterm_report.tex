@@ -1,0 +1,131 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\makeatletter
+\renewcommand{\@noticestring}{10-749: Machine Learning, Fall 2026. Midway Report (draft).}
+\makeatother
+\newcommand{\verify}[1]{{\color{red!65!black}\textbf{[#1]}}}
+\title{Log-Spiral Features for Satellite-Based\\Severe-Weather Classification}
+\author{Emma Quinn \quad Shohom Bose-Bandyopadhyay \\
+Carnegie Mellon University}
+\begin{document}
+\maketitle
+
+\section{Question and Motivation}
+Geostationary satellite imagery offers a way to study storm organization using remotely sensed cloud
+structure. The value of extracting information from these observations is reinforced by interruptions
+to other observing systems: in 2025, the National Weather Service announced reductions in radiosonde
+launches because of staffing limitations \citep{nws2025}. This motivates exploring complementary
+satellite-based indicators of hazardous weather, without assuming that imagery can replace vertical
+atmospheric measurements. Our question is: \emph{do compact log-spiral features capture spatial cloud
+structure that improves discrimination of severe-weather event labels beyond other learned baselines?} We study this through two binary classification tasks using a single infrared image near
+the reported event time. The present experiment evaluates event-associated classification, rather than
+forecast lead time or calibrated operational risk.
+
+\section{Related Work}
+SEVIR provides aligned satellite, radar, and lightning observations linked to NOAA Storm Events
+records, with published baselines for precipitation nowcasting and synthetic radar generation
+\citep{veillette2020}. We use its infrared imagery for an event-label classification task, so those
+benchmark scores are not directly comparable. Our representation connects to log-polar image
+registration, where rotations and changes of scale become shifts in angular and log-radius coordinates
+\citep{reddy1996}, and to Harmonic Networks, which use circular harmonics to encode rotational
+structure \citep{worrall2017}. We investigate whether a small bank combining angular harmonics and
+log-radial oscillations provides useful features for satellite storm classification; the preliminary
+study compares fixed and learnable banks against simple temperature summaries.
+
+\section{Approach and Preliminary Progress}
+\paragraph{Data and labels.}
+We obtain SEVIR's GOES-16 \texttt{ir107} channel from the public \texttt{s3://sevir} archive using
+\texttt{s3fs} and \texttt{h5py}. Each input is a $192\times192$ image at 2~km spacing, covering
+$384\times384$~km. We retain the frame nearest the event time from each 49-frame sequence and
+exclude images with missing pixels. Using a fixed sampling seed, we select 400 examples from each
+of three catalog groups: tornado/hail/thunderstorm wind (\emph{target events}); flash flood/flood/heavy
+rain/lightning/funnel cloud (\emph{other reported events}); and SEVIR random samples. The second
+group is not necessarily harmless or below severe thresholds, and random samples are not verified
+negative events. Our coordinate check found a median storm-location offset below one pixel
+in the selected storm patches. No lightning or radar measurements enter the current models.
+
+\paragraph{Log-spiral representation.}
+We construct complex filters in polar coordinates,
+\begin{equation}
+\psi_{m,k}(r,\theta)=w(r)\,r^{-2}\exp\!\left[i\left(m\theta+k\log r\right)\right],
+\end{equation}
+where $w(r)$ windows the radial support away from the origin, $m$ controls angular order, and $k$
+controls log-radial frequency and spiral pitch. The $m=0$ filters capture radially symmetric structure.
+The bank contains ten $65\times65$-pixel filters (130~km nominal width), with angular orders 0--4
+and two pitch settings, $20^\circ$ and $45^\circ$. Pooled response magnitudes form ten features.
+In the continuous formulation, rotation changes response phase while preserving magnitude at
+corresponding locations. Discretization and finite support limit arbitrary-rotation and scale invariance;
+we do not interpret cloud morphology as a direct measurement of atmospheric rotation. A learnable
+variant optimizes pitch and inner/outer radii, approximately three parameters per filter.
+
+\paragraph{Selection and evaluation.}
+The 1,200 samples span 455 dates. A 60/40 split by date gives 729 development samples and 471 test
+samples on 182 dates. Bank version and pooling are selected only on development dates using
+five-fold date-grouped cross-validation repeated ten times; the selected configuration is
+\texttt{v2/p95\_128}. We compare six brightness-temperature summary features, ten spiral features,
+their concatenation, and the concatenation with a learned bank trained for 300 gradient steps.
+Final models are fitted on development data and scored once on test dates. We report ROC AUC and
+95\% confidence intervals from 2,000 date-block bootstrap resamples.
+
+\begin{table}[ht]
+\centering
+\caption{Held-out ROC AUC (95\% date-block bootstrap interval). ``Other'' denotes the other
+reported-event group, called ``non-severe'' in the experiment outputs.}
+\label{tab:auc}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Features & Target vs. other ($n=299$) & Target vs. random ($n=322$)\\
+\midrule
+Temperature summaries & 0.696 [0.633, 0.759] & 0.905 [0.868, 0.938]\\
+Spiral only & 0.705 [0.640, 0.768] & 0.865 [0.818, 0.906]\\
+Summaries + fixed spiral & \textbf{0.714} [0.652, 0.776] & \textbf{0.910} [0.873, 0.941]\\
+Summaries + learned spiral & 0.706 [0.643, 0.769] & 0.909 [0.873, 0.942]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Findings and limitations.}
+For target versus other reported events, spiral features alone achieve an AUC numerically close to
+that of the temperature summaries (Table~\ref{tab:auc}). Adding fixed spiral features raises AUC by
+0.018, but the paired gain interval, $[-0.001,0.037]$, includes zero. Thus, the results suggest possible
+complementary information without establishing a reliable improvement. Learning the spiral
+parameters does not outperform the fixed bank in the current short training run. Temperature summaries
+already separate target events from random samples well; the small additional gain in that task does
+not establish discrimination among different storm hazards. Event-centered sampling supplies location
+information unavailable in unrestricted detection, and date separation does not guarantee that every
+multi-day weather episode is isolated. The study therefore supports further controlled evaluation,
+not an operational warning system or a demonstrated benefit from replacing missing soundings.
+
+\section{Evaluation and Next Steps}
+We will expand the sample set, verify label definitions and episode separation,
+and document the classifier and preprocessing. We will test sensitivity to rotation, scale, and patch
+centering, including ablations of the $m=0$ channels and the remaining angular orders. We plan to add multiple frames and GLM lightning, then compare a fixed bank with a learnable layer inside a complete model under matched training budgets. ROC AUC and paired gain intervals will remain the primary measures; precision--recall and calibration will be assessed before making probability claims. New variants will be selected within development data, with a fresh held-out partition reserved for their final assessment. Before the December~11 final report, we will
+complete repeats, error analysis, and reproducibility documentation. If the expanded model does not improve, our fallback is a reproducible fixed-feature comparison with symmetry ablations and a clear account of where spiral structure helps or fails.
+
+\section{Division of Work}
+Emma: completed dataset aquisition, kernal/learnable kernal and model building, and initial tests. 
+Shohom: assisted with initial model building and background
+
+\clearpage
+\ifnum\value{page}>3
+\PackageWarningNoLine{midway_report}{Report body exceeds the two-page course limit}
+\fi
+\renewcommand{\refname}{References and Resources}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\paragraph{Project resources.}
+\begin{itemize}
+\item Code: \href{https://github.com/bshohom/Multiscale_10749/tree/emma}{\texttt{bshohom/Multiscale\_10749}, \texttt{emma} branch}; Implementation: \texttt{Kernel/log\_spiral\_bank.py}; experiment and data acquisition:
+\texttt{experiments/sevir\_signatures.py}.
+\item Results: \href{https://github.com/bshohom/Multiscale_10749/tree/main/results/2026-10-23_spiral_kernel_preliminary}{preliminary-results directory on \texttt{main}}.
+The \texttt{tables/} subdirectory contains \texttt{sevir\_test\_results.json},
+\texttt{sevir\_dev\_selection.csv}, and \texttt{sevir\_run\_log.txt}.
+\item Data: \href{https://registry.opendata.aws/sevir/}{SEVIR public archive and access information}.
+\end{itemize}
+
+\end{document}

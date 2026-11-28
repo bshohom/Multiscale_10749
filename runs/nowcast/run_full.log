@@ -1,0 +1,137 @@
+=== 2026-11-25 23:37:32 --family plain --tag _full
+unet-plain_full: 1,951,532 params | train 11972 events (35916 windows) | val 400 events | {"family": "plain", "widths": [32, 64, 128, 256], "down": 2, "modes": 12, "fno_width": 32, "fno_depth": 4, "epochs": 30, "batch": 8, "lr": 0.001, "weight_decay": 0.0001, "train_events": 100000, "val_events": 400, "test_events": 1000, "val_windows": 600, "seed": 0, "workers": 6, "tag": "_full", "no_test": false, "full_test": true}
+epoch   1/30  train MSE x1e3 7.195  val MSE x1e3 6.580  val CSI-M 0.1908  CSI-181 0.0000  67 s  *
+epoch   2/30  train MSE x1e3 5.560  val MSE x1e3 4.551  val CSI-M 0.2568  CSI-181 0.0417  65 s  *
+epoch   3/30  train MSE x1e3 4.938  val MSE x1e3 4.450  val CSI-M 0.2761  CSI-181 0.0556  65 s  *
+epoch   4/30  train MSE x1e3 4.599  val MSE x1e3 4.986  val CSI-M 0.2791  CSI-181 0.0517  65 s
+epoch   5/30  train MSE x1e3 4.412  val MSE x1e3 3.987  val CSI-M 0.3037  CSI-181 0.0895  65 s  *
+epoch   6/30  train MSE x1e3 4.245  val MSE x1e3 3.655  val CSI-M 0.3291  CSI-181 0.1117  65 s  *
+epoch   7/30  train MSE x1e3 4.138  val MSE x1e3 3.597  val CSI-M 0.3479  CSI-181 0.1502  65 s  *
+epoch   8/30  train MSE x1e3 4.018  val MSE x1e3 3.607  val CSI-M 0.3242  CSI-181 0.1217  65 s
+epoch   9/30  train MSE x1e3 3.954  val MSE x1e3 3.489  val CSI-M 0.3452  CSI-181 0.1484  65 s  *
+epoch  10/30  train MSE x1e3 3.865  val MSE x1e3 3.386  val CSI-M 0.3435  CSI-181 0.1412  65 s  *
+epoch  11/30  train MSE x1e3 3.813  val MSE x1e3 3.407  val CSI-M 0.3465  CSI-181 0.1466  65 s
+epoch  12/30  train MSE x1e3 3.750  val MSE x1e3 3.428  val CSI-M 0.3648  CSI-181 0.1722  65 s
+epoch  13/30  train MSE x1e3 3.693  val MSE x1e3 3.436  val CSI-M 0.3573  CSI-181 0.1716  65 s
+epoch  14/30  train MSE x1e3 3.639  val MSE x1e3 3.382  val CSI-M 0.3567  CSI-181 0.1623  65 s  *
+epoch  15/30  train MSE x1e3 3.589  val MSE x1e3 3.405  val CSI-M 0.3656  CSI-181 0.1900  65 s
+epoch  16/30  train MSE x1e3 3.538  val MSE x1e3 3.406  val CSI-M 0.3778  CSI-181 0.2024  65 s
+epoch  17/30  train MSE x1e3 3.491  val MSE x1e3 3.448  val CSI-M 0.3731  CSI-181 0.1925  65 s
+epoch  18/30  train MSE x1e3 3.444  val MSE x1e3 3.501  val CSI-M 0.3740  CSI-181 0.1928  65 s
+epoch  19/30  train MSE x1e3 3.402  val MSE x1e3 3.489  val CSI-M 0.3755  CSI-181 0.1965  65 s
+epoch  20/30  train MSE x1e3 3.360  val MSE x1e3 3.435  val CSI-M 0.3732  CSI-181 0.1878  65 s
+epoch  21/30  train MSE x1e3 3.323  val MSE x1e3 3.427  val CSI-M 0.3609  CSI-181 0.1701  65 s
+epoch  22/30  train MSE x1e3 3.290  val MSE x1e3 3.458  val CSI-M 0.3778  CSI-181 0.2005  65 s
+epoch  23/30  train MSE x1e3 3.260  val MSE x1e3 3.459  val CSI-M 0.3591  CSI-181 0.1739  65 s
+epoch  24/30  train MSE x1e3 3.235  val MSE x1e3 3.476  val CSI-M 0.3660  CSI-181 0.1849  65 s
+epoch  25/30  train MSE x1e3 3.214  val MSE x1e3 3.483  val CSI-M 0.3803  CSI-181 0.2046  66 s
+epoch  26/30  train MSE x1e3 3.197  val MSE x1e3 3.493  val CSI-M 0.3754  CSI-181 0.1972  65 s
+epoch  27/30  train MSE x1e3 3.185  val MSE x1e3 3.490  val CSI-M 0.3749  CSI-181 0.1970  65 s
+epoch  28/30  train MSE x1e3 3.175  val MSE x1e3 3.489  val CSI-M 0.3735  CSI-181 0.1950  65 s
+epoch  29/30  train MSE x1e3 3.170  val MSE x1e3 3.492  val CSI-M 0.3733  CSI-181 0.1947  66 s
+epoch  30/30  train MSE x1e3 3.167  val MSE x1e3 3.494  val CSI-M 0.3738  CSI-181 0.1954  65 s
+training time 32.6 min
+unet-plain_full on test-full (12216 windows, 35 s): CSI-M 0.3760, MSE x1e3 3.7529, MAE x1e3 26.5405, CSI-16 0.7469, CSI-74 0.6660, CSI-133 0.3425, CSI-160 0.2356, CSI-181 0.1852, CSI-219 0.0796, BIAS-74 0.9166
+=== 2026-11-26 00:10:47 --family hermite --tag _full
+unet-hermite_full: 2,168,012 params | train 11972 events (35916 windows) | val 400 events | {"family": "hermite", "widths": [32, 64, 128, 256], "down": 2, "modes": 12, "fno_width": 32, "fno_depth": 4, "epochs": 30, "batch": 8, "lr": 0.001, "weight_decay": 0.0001, "train_events": 100000, "val_events": 400, "test_events": 1000, "val_windows": 600, "seed": 0, "workers": 6, "tag": "_full", "no_test": false, "full_test": true}
+epoch   1/30  train MSE x1e3 7.522  val MSE x1e3 4.530  val CSI-M 0.2629  CSI-181 0.0387  169 s  *
+epoch   2/30  train MSE x1e3 4.781  val MSE x1e3 4.339  val CSI-M 0.3068  CSI-181 0.0964  168 s  *
+epoch   3/30  train MSE x1e3 4.336  val MSE x1e3 4.171  val CSI-M 0.3416  CSI-181 0.1371  167 s  *
+epoch   4/30  train MSE x1e3 4.114  val MSE x1e3 3.635  val CSI-M 0.3029  CSI-181 0.0751  167 s  *
+epoch   5/30  train MSE x1e3 3.944  val MSE x1e3 3.626  val CSI-M 0.3202  CSI-181 0.1222  167 s  *
+epoch   6/30  train MSE x1e3 3.810  val MSE x1e3 3.410  val CSI-M 0.3484  CSI-181 0.1474  167 s  *
+epoch   7/30  train MSE x1e3 3.700  val MSE x1e3 3.392  val CSI-M 0.3663  CSI-181 0.1657  167 s  *
+epoch   8/30  train MSE x1e3 3.592  val MSE x1e3 3.427  val CSI-M 0.3616  CSI-181 0.1666  167 s
+epoch   9/30  train MSE x1e3 3.491  val MSE x1e3 3.424  val CSI-M 0.3443  CSI-181 0.1470  167 s
+epoch  10/30  train MSE x1e3 3.393  val MSE x1e3 3.393  val CSI-M 0.3532  CSI-181 0.1562  167 s
+epoch  11/30  train MSE x1e3 3.303  val MSE x1e3 3.468  val CSI-M 0.3643  CSI-181 0.1689  167 s
+epoch  12/30  train MSE x1e3 3.220  val MSE x1e3 3.449  val CSI-M 0.3611  CSI-181 0.1636  167 s
+epoch  13/30  train MSE x1e3 3.142  val MSE x1e3 3.476  val CSI-M 0.3627  CSI-181 0.1728  167 s
+epoch  14/30  train MSE x1e3 3.072  val MSE x1e3 3.473  val CSI-M 0.3632  CSI-181 0.1725  167 s
+epoch  15/30  train MSE x1e3 3.007  val MSE x1e3 3.546  val CSI-M 0.3758  CSI-181 0.1896  167 s
+epoch  16/30  train MSE x1e3 2.950  val MSE x1e3 3.561  val CSI-M 0.3775  CSI-181 0.1911  167 s
+epoch  17/30  train MSE x1e3 2.895  val MSE x1e3 3.593  val CSI-M 0.3693  CSI-181 0.1812  167 s
+epoch  18/30  train MSE x1e3 2.844  val MSE x1e3 3.595  val CSI-M 0.3720  CSI-181 0.1886  167 s
+epoch  19/30  train MSE x1e3 2.799  val MSE x1e3 3.639  val CSI-M 0.3776  CSI-181 0.1959  167 s
+epoch  20/30  train MSE x1e3 2.759  val MSE x1e3 3.629  val CSI-M 0.3774  CSI-181 0.1953  167 s
+epoch  21/30  train MSE x1e3 2.722  val MSE x1e3 3.644  val CSI-M 0.3707  CSI-181 0.1850  167 s
+epoch  22/30  train MSE x1e3 2.689  val MSE x1e3 3.669  val CSI-M 0.3742  CSI-181 0.1919  167 s
+epoch  23/30  train MSE x1e3 2.661  val MSE x1e3 3.674  val CSI-M 0.3701  CSI-181 0.1848  167 s
+epoch  24/30  train MSE x1e3 2.637  val MSE x1e3 3.697  val CSI-M 0.3736  CSI-181 0.1916  167 s
+epoch  25/30  train MSE x1e3 2.617  val MSE x1e3 3.690  val CSI-M 0.3738  CSI-181 0.1931  167 s
+epoch  26/30  train MSE x1e3 2.601  val MSE x1e3 3.708  val CSI-M 0.3726  CSI-181 0.1915  167 s
+epoch  27/30  train MSE x1e3 2.588  val MSE x1e3 3.708  val CSI-M 0.3703  CSI-181 0.1875  166 s
+epoch  28/30  train MSE x1e3 2.579  val MSE x1e3 3.718  val CSI-M 0.3712  CSI-181 0.1893  167 s
+epoch  29/30  train MSE x1e3 2.574  val MSE x1e3 3.720  val CSI-M 0.3712  CSI-181 0.1895  168 s
+epoch  30/30  train MSE x1e3 2.571  val MSE x1e3 3.722  val CSI-M 0.3711  CSI-181 0.1891  167 s
+training time 83.5 min
+unet-hermite_full on test-full (12216 windows, 58 s): CSI-M 0.3841, MSE x1e3 3.8113, MAE x1e3 27.0915, CSI-16 0.7426, CSI-74 0.6678, CSI-133 0.3642, CSI-160 0.2429, CSI-181 0.1925, CSI-219 0.0944, BIAS-74 0.9366
+=== 2026-11-26 01:35:23 --family spiral --tag _full
+unet-spiral_full: 1,956,770 params | train 11972 events (35916 windows) | val 400 events | {"family": "spiral", "widths": [32, 64, 128, 256], "down": 2, "modes": 12, "fno_width": 32, "fno_depth": 4, "epochs": 30, "batch": 8, "lr": 0.001, "weight_decay": 0.0001, "train_events": 100000, "val_events": 400, "test_events": 1000, "val_windows": 600, "seed": 0, "workers": 6, "tag": "_full", "no_test": false, "full_test": true}
+epoch   1/30  train MSE x1e3 7.649  val MSE x1e3 5.551  val CSI-M 0.2426  CSI-181 0.0222  77 s  *
+epoch   2/30  train MSE x1e3 5.445  val MSE x1e3 5.244  val CSI-M 0.3016  CSI-181 0.0906  75 s  *
+epoch   3/30  train MSE x1e3 4.753  val MSE x1e3 4.488  val CSI-M 0.3054  CSI-181 0.0853  76 s  *
+epoch   4/30  train MSE x1e3 4.476  val MSE x1e3 3.834  val CSI-M 0.2957  CSI-181 0.0680  76 s  *
+epoch   5/30  train MSE x1e3 4.246  val MSE x1e3 3.696  val CSI-M 0.3237  CSI-181 0.1124  75 s  *
+epoch   6/30  train MSE x1e3 4.109  val MSE x1e3 3.602  val CSI-M 0.3501  CSI-181 0.1435  76 s  *
+epoch   7/30  train MSE x1e3 4.011  val MSE x1e3 3.503  val CSI-M 0.3626  CSI-181 0.1650  75 s  *
+epoch   8/30  train MSE x1e3 3.921  val MSE x1e3 3.541  val CSI-M 0.3410  CSI-181 0.1410  76 s
+epoch   9/30  train MSE x1e3 3.848  val MSE x1e3 3.398  val CSI-M 0.3584  CSI-181 0.1672  75 s  *
+epoch  10/30  train MSE x1e3 3.779  val MSE x1e3 3.415  val CSI-M 0.3221  CSI-181 0.1167  76 s
+epoch  11/30  train MSE x1e3 3.720  val MSE x1e3 3.400  val CSI-M 0.3286  CSI-181 0.1158  75 s
+epoch  12/30  train MSE x1e3 3.659  val MSE x1e3 3.370  val CSI-M 0.3628  CSI-181 0.1642  76 s  *
+epoch  13/30  train MSE x1e3 3.602  val MSE x1e3 3.365  val CSI-M 0.3841  CSI-181 0.2064  76 s  *
+epoch  14/30  train MSE x1e3 3.543  val MSE x1e3 3.367  val CSI-M 0.3782  CSI-181 0.1872  77 s
+epoch  15/30  train MSE x1e3 3.487  val MSE x1e3 3.382  val CSI-M 0.3668  CSI-181 0.1769  76 s
+epoch  16/30  train MSE x1e3 3.434  val MSE x1e3 3.373  val CSI-M 0.3754  CSI-181 0.1918  76 s
+epoch  17/30  train MSE x1e3 3.380  val MSE x1e3 3.388  val CSI-M 0.3760  CSI-181 0.1959  77 s
+epoch  18/30  train MSE x1e3 3.331  val MSE x1e3 3.401  val CSI-M 0.3702  CSI-181 0.1874  77 s
+epoch  19/30  train MSE x1e3 3.286  val MSE x1e3 3.399  val CSI-M 0.3793  CSI-181 0.2007  77 s
+epoch  20/30  train MSE x1e3 3.243  val MSE x1e3 3.444  val CSI-M 0.3847  CSI-181 0.2027  77 s
+epoch  21/30  train MSE x1e3 3.204  val MSE x1e3 3.407  val CSI-M 0.3638  CSI-181 0.1674  76 s
+epoch  22/30  train MSE x1e3 3.169  val MSE x1e3 3.421  val CSI-M 0.3724  CSI-181 0.1880  76 s
+epoch  23/30  train MSE x1e3 3.139  val MSE x1e3 3.429  val CSI-M 0.3703  CSI-181 0.1820  77 s
+epoch  24/30  train MSE x1e3 3.113  val MSE x1e3 3.451  val CSI-M 0.3743  CSI-181 0.1929  77 s
+epoch  25/30  train MSE x1e3 3.092  val MSE x1e3 3.454  val CSI-M 0.3787  CSI-181 0.1970  76 s
+epoch  26/30  train MSE x1e3 3.075  val MSE x1e3 3.456  val CSI-M 0.3774  CSI-181 0.1980  78 s
+epoch  27/30  train MSE x1e3 3.062  val MSE x1e3 3.460  val CSI-M 0.3778  CSI-181 0.1974  76 s
+epoch  28/30  train MSE x1e3 3.053  val MSE x1e3 3.464  val CSI-M 0.3750  CSI-181 0.1933  77 s
+epoch  29/30  train MSE x1e3 3.047  val MSE x1e3 3.468  val CSI-M 0.3751  CSI-181 0.1936  79 s
+epoch  30/30  train MSE x1e3 3.044  val MSE x1e3 3.469  val CSI-M 0.3748  CSI-181 0.1932  76 s
+training time 38.1 min
+unet-spiral_full on test-full (12216 windows, 36 s): CSI-M 0.4057, MSE x1e3 3.7834, MAE x1e3 26.9218, CSI-16 0.7462, CSI-74 0.6709, CSI-133 0.3780, CSI-160 0.2724, CSI-181 0.2318, CSI-219 0.1347, BIAS-74 0.9470
+=== 2026-11-26 02:14:15 --family fno --tag _full
+fno_full: 2,366,860 params | train 11972 events (35916 windows) | val 400 events | {"family": "fno", "widths": [32, 64, 128, 256], "down": 2, "modes": 12, "fno_width": 32, "fno_depth": 4, "epochs": 30, "batch": 8, "lr": 0.001, "weight_decay": 0.0001, "train_events": 100000, "val_events": 400, "test_events": 1000, "val_windows": 600, "seed": 0, "workers": 6, "tag": "_full", "no_test": false, "full_test": true}
+epoch   1/30  train MSE x1e3 7.711  val MSE x1e3 4.817  val CSI-M 0.2964  CSI-181 0.0697  69 s  *
+epoch   2/30  train MSE x1e3 5.350  val MSE x1e3 4.205  val CSI-M 0.3068  CSI-181 0.0797  68 s  *
+epoch   3/30  train MSE x1e3 4.825  val MSE x1e3 3.911  val CSI-M 0.3335  CSI-181 0.1167  68 s  *
+epoch   4/30  train MSE x1e3 4.563  val MSE x1e3 3.798  val CSI-M 0.3086  CSI-181 0.0759  68 s  *
+epoch   5/30  train MSE x1e3 4.416  val MSE x1e3 3.751  val CSI-M 0.3168  CSI-181 0.0984  68 s  *
+epoch   6/30  train MSE x1e3 4.316  val MSE x1e3 3.764  val CSI-M 0.3217  CSI-181 0.1014  68 s
+epoch   7/30  train MSE x1e3 4.235  val MSE x1e3 3.674  val CSI-M 0.3400  CSI-181 0.1183  69 s  *
+epoch   8/30  train MSE x1e3 4.163  val MSE x1e3 3.698  val CSI-M 0.3252  CSI-181 0.1044  68 s
+epoch   9/30  train MSE x1e3 4.098  val MSE x1e3 3.672  val CSI-M 0.3367  CSI-181 0.1213  68 s  *
+epoch  10/30  train MSE x1e3 4.039  val MSE x1e3 3.676  val CSI-M 0.3455  CSI-181 0.1289  68 s
+epoch  11/30  train MSE x1e3 3.985  val MSE x1e3 3.707  val CSI-M 0.3159  CSI-181 0.0863  67 s
+epoch  12/30  train MSE x1e3 3.932  val MSE x1e3 3.698  val CSI-M 0.3363  CSI-181 0.1178  67 s
+epoch  13/30  train MSE x1e3 3.885  val MSE x1e3 3.707  val CSI-M 0.3419  CSI-181 0.1205  67 s
+epoch  14/30  train MSE x1e3 3.839  val MSE x1e3 3.711  val CSI-M 0.3432  CSI-181 0.1293  67 s
+epoch  15/30  train MSE x1e3 3.797  val MSE x1e3 3.740  val CSI-M 0.3498  CSI-181 0.1369  67 s
+epoch  16/30  train MSE x1e3 3.757  val MSE x1e3 3.737  val CSI-M 0.3347  CSI-181 0.1122  67 s
+epoch  17/30  train MSE x1e3 3.721  val MSE x1e3 3.759  val CSI-M 0.3420  CSI-181 0.1268  67 s
+epoch  18/30  train MSE x1e3 3.688  val MSE x1e3 3.763  val CSI-M 0.3461  CSI-181 0.1330  67 s
+epoch  19/30  train MSE x1e3 3.657  val MSE x1e3 3.775  val CSI-M 0.3390  CSI-181 0.1230  67 s
+epoch  20/30  train MSE x1e3 3.629  val MSE x1e3 3.775  val CSI-M 0.3386  CSI-181 0.1226  67 s
+epoch  21/30  train MSE x1e3 3.605  val MSE x1e3 3.786  val CSI-M 0.3375  CSI-181 0.1182  67 s
+epoch  22/30  train MSE x1e3 3.582  val MSE x1e3 3.798  val CSI-M 0.3377  CSI-181 0.1203  68 s
+epoch  23/30  train MSE x1e3 3.563  val MSE x1e3 3.809  val CSI-M 0.3372  CSI-181 0.1210  68 s
+epoch  24/30  train MSE x1e3 3.546  val MSE x1e3 3.809  val CSI-M 0.3412  CSI-181 0.1260  67 s
+epoch  25/30  train MSE x1e3 3.531  val MSE x1e3 3.816  val CSI-M 0.3422  CSI-181 0.1275  67 s
+epoch  26/30  train MSE x1e3 3.520  val MSE x1e3 3.826  val CSI-M 0.3425  CSI-181 0.1294  67 s
+epoch  27/30  train MSE x1e3 3.511  val MSE x1e3 3.822  val CSI-M 0.3400  CSI-181 0.1242  67 s
+epoch  28/30  train MSE x1e3 3.504  val MSE x1e3 3.826  val CSI-M 0.3404  CSI-181 0.1253  67 s
+epoch  29/30  train MSE x1e3 3.500  val MSE x1e3 3.825  val CSI-M 0.3404  CSI-181 0.1253  67 s
+epoch  30/30  train MSE x1e3 3.498  val MSE x1e3 3.825  val CSI-M 0.3390  CSI-181 0.1235  68 s
+training time 33.8 min
+fno_full on test-full (12216 windows, 34 s): CSI-M 0.3567, MSE x1e3 4.2070, MAE x1e3 28.9841, CSI-16 0.7271, CSI-74 0.6433, CSI-133 0.3155, CSI-160 0.2077, CSI-181 0.1614, CSI-219 0.0849, BIAS-74 0.8839
+=== 2026-11-26 02:48:45 --family plain --down 1 --tag _d1_full
