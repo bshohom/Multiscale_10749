@@ -1,0 +1,85 @@
+% Code Overview section for the final report. \input{code_overview} or paste into the main file.
+% Needs booktabs and hyperref (both already loaded in midterm_report.tex).
+% Line numbers refer to commit 05b2444 on the nowcast branch; re-check them if the code changes.
+
+\section{Code Overview}
+\label{sec:code}
+
+All code is in \href{https://github.com/bshohom/Multiscale_10749/tree/nowcast}{\texttt{bshohom/Multiscale\_10749}},
+branch \texttt{nowcast}; line numbers below refer to commit \texttt{05b2444}. The results in this
+report come from the \texttt{nowcast/} package, which is a pipeline of four stages, each a module that
+runs as \texttt{python -m nowcast.<module>}.
+
+\paragraph{Data (\texttt{nowcast/data.py}).}
+\texttt{events} (l.~53--67) filters the SEVIR catalog to VIL events with no missing pixels and applies
+the date splits defined at l.~36--40. \texttt{fetch} (l.~70--106) downloads each event's 49 frames from
+the public \texttt{s3://sevir} bucket with one byte-range request and caches it as a \texttt{.npy} file.
+\texttt{VILWindows} (l.~109--131) memory-maps the cache and returns the three 13-in/12-out windows of
+each event.
+
+\paragraph{Forecasters (\texttt{nowcast/baselines.py}, \texttt{nowcast/models.py}).}
+Every method is a function from 13 input frames to 12 forecast frames in pixel units, so the
+evaluation code treats them identically. The classical baselines are \texttt{persistence}
+(\texttt{baselines.py} l.~24--25) and \texttt{OpticalFlow} (l.~28--52), which runs Lucas--Kanade motion
+estimation and semi-Lagrangian advection in parallel worker processes. The learned models are built by
+\texttt{build} (\texttt{models.py} l.~94--98). \texttt{UNet} (l.~121--177) is one architecture whose
+convolution type is chosen at l.~135--142: ordinary $3\times3$, Hermite-basis, or scale-equivariant.
+The log-spiral variant is the plain U-Net with the features of \texttt{SpiralFeatures} (l.~58--75)
+appended to its input, and \texttt{FNONowcaster} (l.~78--91) wraps the Fourier neural operator. The
+filter families themselves live outside the package, listed in Table~\ref{tab:code}.
+
+\paragraph{Training (\texttt{nowcast/train.py}).}
+\texttt{main} (l.~27--109) trains one model with AdamW and a one-cycle schedule (l.~73--74), mixed
+precision, and the MSE loss on VIL$/255$ (l.~87). After each epoch it scores 600 validation windows and
+saves the checkpoint with the lowest validation MSE (l.~99--102), then scores that checkpoint once on
+the test split (l.~108--109). \texttt{run\_main.sh} and \texttt{run\_full.sh} launch the seeds and
+families reported in Section~\ref{sec:experiments}. % TODO: point at the experiments section's label
+
+\paragraph{Evaluation (\texttt{nowcast/metrics.py}, \texttt{evaluate.py}, \texttt{analyze.py}).}
+\texttt{Scores} (\texttt{metrics.py} l.~37--118) accumulates hits, misses and false alarms at the six
+VIL thresholds and three pooling sizes, squared and absolute error, and radially averaged power spectra
+(\texttt{update}, l.~56--83); \texttt{summary} (l.~104--118) computes CSI as Earthformer defines it.
+\texttt{evaluate.py} scores any method on a split (l.~26--38), writes aggregate scores and per-window
+counts (l.~41--50), and draws the CSI and spectral-ratio figure (l.~88--112). \texttt{analyze.py}
+averages seeds within a model family and computes the paired date-block bootstrap intervals
+(l.~87--88, 106--111) behind every comparison we report.
+
+\begin{table}[ht]
+\centering
+\caption{Where each component of the report is implemented. All files were written by the team.}
+\label{tab:code}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Component & File & Lines \\
+\midrule
+Hermite-Gaussian basis & \texttt{model/scale\_steerable.py} & 35--57 \\
+Hermite and scale-equivariant convolutions & \texttt{model/scale\_steerable.py} & 65--104 \\
+Scale-equivariance self-test & \texttt{model/scale\_steerable.py} & 162--179 \\
+Learnable log-spiral wavelet bank & \texttt{Kernel/log\_spiral\_bank.py} & 51--118 \\
+FFT correlation for large kernels & \texttt{Kernel/kernel.py} & 61--77 \\
+Fourier neural operator & \texttt{model/fno.py}, \texttt{model/blocks.py} & 9--54, 13--32 \\
+Paired date-block bootstrap (two methods) & \texttt{nowcast/metrics.py} & 121--146 \\
+Midterm classification experiments & \texttt{experiments/sevir\_signatures.py} & whole file \\
+Hermite vs.\ plain classifier (exploratory) & \texttt{experiments/sevir\_scale\_steerable.py} & whole file \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Earlier code in the repository.}
+The repository also holds two pipelines from earlier stages of the project, which produced no results
+in this report beyond the midterm numbers we cite: the HRRR level-prediction setup (\texttt{data/},
+\texttt{config/}, \texttt{loss/}, \texttt{runners/}, \texttt{main.py}) and the hand-built spiral
+kernel (\texttt{Kernel/spiral.py}, \texttt{Kernel/kernel\_test.py},
+\texttt{experiments/spiral\_kernel\_hrrr.py}). The nowcasting code reuses only the FNO and the
+log-spiral bank from them.
+
+\paragraph{External code.}
+No source code was copied from other repositories. The optical-flow baseline calls the pySTEPS
+library \citep{pulkkinen2019} unmodified, with default settings (\texttt{motion.get\_method("LK")} and
+\texttt{extrapolation.get\_method("semilagrangian")}, \texttt{baselines.py} l.~34--35). The U-Net, the
+scale-equivariant layers and the FNO are our own PyTorch implementations written from the papers'
+descriptions \citep{ronneberger2015,sosnovik2020,li2021}, not ports of the authors' released code. Data
+access uses \texttt{s3fs} and \texttt{h5py}; the split dates and CSI definition follow Earthformer's
+released configuration \citep{gao2022}. Much of the code was written with an AI assistant; what it
+wrote and how we checked it are described in Section~\ref{sec:timeline}. % TODO: label of the timeline / AI-use section
