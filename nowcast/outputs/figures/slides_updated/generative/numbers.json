@@ -1,0 +1,32 @@
+{
+ "coefficients": {
+  "eps": 1.0,
+  "scale": 0.15181301534175873,
+  "peak_t": 0.3325,
+  "peak_noise": 0.38489927659713785,
+  "noise_at_half": 0.3535533905932738,
+  "field_weight_sum_at_half": 0.75,
+  "noise_std_vil_at_half": 13.68687160911821,
+  "noise_std_vil_at_peak": 14.900343544683647
+ },
+ "ckpt": "/home/shohom-tfc/src/Multiscale_10749/runs/nowcast/si-hybrid_full/last.pt",
+ "epoch": 8,
+ "csi181": {
+  "Interpolant t=0.0": 0.1776215582893966,
+  "Interpolant t=0.25": null,
+  "Interpolant t=0.5": null,
+  "Interpolant t=0.75": null,
+  "Interpolant t=1.0": 0.8537384945151936,
+  "Sampler t=0.0": 0.1776215582893966,
+  "Sampler t=0.25": null,
+  "Sampler t=0.5": null,
+  "Sampler t=0.75": null,
+  "Sampler t=1.0": 0.1220715166461159
+ },
+ "case": {
+  "index": 15,
+  "id": "R19060101537740",
+  "start": 0,
+  "date": "2019-06-01"
+ }
+}

@@ -26,6 +26,7 @@ upsampling back to 384 x 384. Output is unconstrained during training (MSE loss)
 
     python -m nowcast.models      # shapes, parameter counts, timing
 """
+import os
 import sys
 from pathlib import Path
 
@@ -40,12 +41,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Kernel"))
 from log_spiral_bank import LogSpiralBank, default_spec  # noqa: E402
 
 UNET_FAMILIES = ("plain", "hermite", "ses")
-FAMILIES = UNET_FAMILIES + ("spiral", "fno")
+FAMILIES = UNET_FAMILIES + ("spiral", "fno", "earthformer", "hybrid")
+
+# Official Earthformer code (github.com/amazon-science/earth-forecasting-transformer, Apache-2.0), cloned
+# beside this repo and imported in place: pip-installing it would pull its old pinned dependencies.
+EARTHFORMER = Path(os.environ.get("EARTHFORMER_REPO",
+                                  Path(__file__).resolve().parents[2] / "earth-forecasting-transformer"))
 
 
 def run_prefix(family):
-    """Run-name stem: unet-<family> for the U-Nets (spiral included: it is a plain U-Net), fno for the FNO."""
-    return "fno" if family == "fno" else f"unet-{family}"
+    """Run-name stem: unet-<family> for the U-Nets (spiral included: it is a plain U-Net), else the family."""
+    return family if family in ("fno", "earthformer") else f"unet-{family}"
 
 
 class _Predict:
@@ -91,11 +97,64 @@ class FNONowcaster(_Predict, nn.Module):
         return F.interpolate(y, size=size, mode="bilinear", align_corners=False) if self.down > 1 else y
 
 
+class EarthformerNowcaster(_Predict, nn.Module):
+    """Earthformer (Gao et al. 2022), built from its released SEVIR config (cfg_sevir.yaml) with only the widths
+    changed: `base_units` (transformer width, published 128) and `stem` (channels of the three conv + patch-merge
+    downsampling stages, published [16, 64, 128]; the last must equal base_units). It reads the full 384 x 384
+    input, since its own stem downsamples by 12. Published widths give 8.66 M parameters; (64, [8, 32, 64]),
+    every width halved, gives 2.18 M."""
+
+    def __init__(self, family="earthformer", base_units=128, stem=(16, 64, 128)):
+        super().__init__()
+        import yaml
+        if str(EARTHFORMER / "src") not in sys.path:
+            sys.path.insert(0, str(EARTHFORMER / "src"))
+        from earthformer.cuboid_transformer.cuboid_transformer import CuboidTransformerModel
+        cfg = yaml.safe_load(open(EARTHFORMER / "scripts/cuboid_transformer/sevir/cfg_sevir.yaml"))["model"]
+        cfg.update(base_units=base_units, initial_downsample_stack_conv_dim_list=list(stem))
+        cfg.setdefault("block_units", None)
+        nb = len(cfg["enc_depth"])
+        patterns = dict(enc_attn_patterns=[cfg.pop("self_pattern")] * nb,
+                        dec_self_attn_patterns=[cfg.pop("cross_self_pattern")] * nb,
+                        dec_cross_attn_patterns=[cfg.pop("cross_pattern")] * nb)
+        self.family = family
+        self.net = CuboidTransformerModel(**cfg, **patterns)
+
+    def forward(self, x):
+        return self.net(x.unsqueeze(-1)).squeeze(-1)  # (N, T, H, W) <-> Earthformer's NTHWC layout
+
+
+class HybridUNet(_Predict, nn.Module):
+    """Optical flow + learned correction. Input (N, 12 + 13, H, W): the optical-flow forecast (nowcast/optflow_cache.py)
+    followed by the 13 observed frames, so the last channel is still the latest observation (which the spiral features
+    read). Output = optical-flow forecast + U-Net(all 25 channels). The U-Net's output layer starts at zero, so before
+    training the model is exactly optical flow (a warm start), and it learns growth, decay and motion errors."""
+
+    def __init__(self, family="hybrid", base="plain", in_len=13, out_len=12, **kw):
+        super().__init__()
+        self.family, self.out_len = family, out_len
+        self.net = UNet(base, in_len=out_len + in_len, out_len=out_len, **kw)
+        nn.init.zeros_(self.net.head.weight)
+        nn.init.zeros_(self.net.head.bias)
+
+    def forward(self, x):
+        return x[:, :self.out_len] + self.net(x)
+
+
 def build(family="plain", **kw):
     """Model for a family name; the keyword arguments are stored in checkpoints as model_args."""
     if family == "fno":
         return FNONowcaster(family, **kw)
+    if family == "earthformer":
+        return EarthformerNowcaster(family, **kw)
+    if family == "hybrid":
+        return HybridUNet(family, **kw)
     return UNet(family, **kw)
+
+
+def needs_optflow(model_args):
+    """True if the model takes the cached optical-flow forecast as extra input channels."""
+    return model_args.get("family") == "hybrid"
 
 
 def _spatial(fn, x):

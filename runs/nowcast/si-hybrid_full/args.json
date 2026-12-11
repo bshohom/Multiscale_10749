@@ -1,0 +1,39 @@
+{
+ "name": "si-hybrid_full",
+ "hybrid": "/home/shohom-tfc/src/Multiscale_10749/runs/nowcast/unet-hybrid_full/best.pt",
+ "hybrid_val": {
+  "CSI-M": 0.38309657279107223,
+  "MSE x1e3": 3.3673580976776787,
+  "MAE x1e3": 26.440870225676598,
+  "CSI-16": 0.757169688488631,
+  "CSI-74": 0.6415389620048894,
+  "CSI-133": 0.36201669326285035,
+  "CSI-160": 0.23846877581246875,
+  "CSI-181": 0.19709833574563707,
+  "CSI-219": 0.10228698143195683,
+  "BIAS-74": 0.8845680173058135
+ },
+ "scale": 0.15181301534175873,
+ "drift_params": 1962188,
+ "windows": 35916,
+ "epochs": 56,
+ "batch": 8,
+ "lr": 0.001,
+ "weight_decay": 0.0001,
+ "eps": 1.0,
+ "ema": 0.999,
+ "widths": [
+  32,
+  64,
+  128,
+  256
+ ],
+ "train_events": 100000,
+ "val_events": 400,
+ "val_windows": 96,
+ "val_every": 4,
+ "seed": 0,
+ "workers": 6,
+ "tag": "_full",
+ "max_steps": null
+}

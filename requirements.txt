@@ -47,6 +47,7 @@ scikit-learn==1.9.1
 tensorboard==2.21.0
 tqdm==4.70.1
 pyyaml==6.0.3
+einops==0.8.2
 wandb==0.30.0
 
 # Plotting / notebooks / testing

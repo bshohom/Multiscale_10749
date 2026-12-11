@@ -1,0 +1,16 @@
+8/3000 windows, 9 s
+208/3000 windows, 221 s
+408/3000 windows, 424 s
+608/3000 windows, 615 s
+808/3000 windows, 772 s
+1008/3000 windows, 927 s
+1208/3000 windows, 1069 s
+1408/3000 windows, 1216 s
+1608/3000 windows, 1362 s
+1808/3000 windows, 1508 s
+2008/3000 windows, 1654 s
+2208/3000 windows, 1799 s
+2408/3000 windows, 1943 s
+2608/3000 windows, 2086 s
+2808/3000 windows, 2229 s
+wrote nowcast/outputs/filter_bank_hist.npz in 2367 s

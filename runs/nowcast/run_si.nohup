@@ -1,0 +1,27 @@
+si-hybrid_full: drift 1,962,188 params | hybrid best.pt frozen | train 11972 events (35916 windows) | scale 0.1518 | {"epochs": 56, "batch": 8, "lr": 0.001, "weight_decay": 0.0001, "eps": 1.0, "ema": 0.999, "widths": [32, 64, 128, 256], "train_events": 100000, "val_events": 400, "val_windows": 96, "val_every": 4, "seed": 0, "workers": 6, "tag": "_full", "max_steps": null}
+epoch   1/56  train loss 0.4728  90 s
+epoch   2/56  train loss 0.2388  88 s
+epoch   3/56  train loss 0.1940  88 s
+epoch   4/56  train loss 0.1695  88 s  val (EMA, 2 members, 35 steps) CSI-M 0.2825  CSI-181 0.0941  CSI-219 0.0440  MSE x1e3 5.720
+epoch   5/56  train loss 0.1590  88 s
+epoch   6/56  train loss 0.1515  89 s
+epoch   7/56  train loss 0.1449  88 s
+epoch   8/56  train loss 0.1423  89 s  val (EMA, 2 members, 35 steps) CSI-M 0.2741  CSI-181 0.0861  CSI-219 0.0360  MSE x1e3 5.935
+epoch   9/56  train loss 0.1381  89 s
+epoch  10/56  train loss 0.1354  88 s
+epoch  11/56  train loss 0.1336  88 s
+epoch  12/56  train loss 0.1320  89 s  val (EMA, 2 members, 35 steps) CSI-M 0.2819  CSI-181 0.0906  CSI-219 0.0384  MSE x1e3 5.745
+epoch  13/56  train loss 0.1296  89 s
+epoch  14/56  train loss 0.1269  88 s
+epoch  15/56  train loss 0.1278  89 s
+epoch  16/56  train loss 0.1251  88 s  val (EMA, 2 members, 35 steps) CSI-M 0.2822  CSI-181 0.0892  CSI-219 0.0374  MSE x1e3 5.786
+epoch  17/56  train loss 0.1219  88 s
+epoch  18/56  train loss 0.1220  88 s
+epoch  19/56  train loss 0.1195  88 s
+epoch  20/56  train loss 0.1194  89 s  val (EMA, 2 members, 35 steps) CSI-M 0.2755  CSI-181 0.0833  CSI-219 0.0356  MSE x1e3 5.820
+epoch  21/56  train loss 0.1192  110 s
+epoch  22/56  train loss 0.1161  146 s
+epoch  23/56  train loss 0.1164  151 s
+epoch  24/56  train loss 0.1161  88 s  val (EMA, 2 members, 35 steps) CSI-M 0.2799  CSI-181 0.0870  CSI-219 0.0420  MSE x1e3 5.743
+epoch  25/56  train loss 0.1154  88 s
+epoch  26/56  train loss 0.1138  88 s

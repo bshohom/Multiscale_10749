@@ -23,9 +23,10 @@ from nowcast.metrics import Scores, paired_bootstrap, to_jsonable
 OUT = Path(__file__).resolve().parent / "outputs"
 
 
-def evaluate(predict, rows, device, batch=8, workers=4, limit=None):
-    """predict: (N, 13, H, W) float pixel values on `device` -> (N, 12, H, W). Returns (Scores, window ids)."""
-    ds = data.VILWindows(rows)
+def evaluate(predict, rows, device, batch=8, workers=4, limit=None, optflow=False):
+    """predict: (N, 13, H, W) float pixel values on `device` -> (N, 12, H, W). Returns (Scores, window ids).
+    optflow: prepend the cached optical-flow forecast to the inputs, (N, 12 + 13, H, W) (hybrid models)."""
+    ds = data.VILWindows(rows, optflow=optflow)
     if limit:
         ds = torch.utils.data.Subset(ds, range(min(limit, len(ds))))
     dl = torch.utils.data.DataLoader(ds, batch_size=batch, num_workers=workers, pin_memory=True)
@@ -132,19 +133,21 @@ def main(argv=None):
         p.error("give a method or --compare")
     device = "cuda" if torch.cuda.is_available() else "cpu"
     rows = data.events(args.split, None if args.full else (args.events or data.DEFAULT_COUNTS[args.split]), args.seed)
-    extra = {}
+    extra, optflow = {}, False
     if args.method == "persistence":
         predict, name = baselines.persistence, "persistence"
     elif args.method == "optflow":
         of = baselines.OpticalFlow()
         predict, name = of, "optflow"
     else:
+        from nowcast.models import needs_optflow
         net, ckpt = load_model(args.method, device)
         predict, name = net.predict, ckpt["name"]
+        optflow = needs_optflow(ckpt["model_args"])
         extra = dict(model_args=ckpt["model_args"], train_args=ckpt.get("train_args"), params=ckpt.get("params"))
     name = args.name or name
     t0 = time.time()
-    scores, windows = evaluate(predict, rows, device, limit=args.limit)
+    scores, windows = evaluate(predict, rows, device, limit=args.limit, optflow=optflow)
     extra["seconds"] = time.time() - t0
     if args.method == "optflow":
         of.close()

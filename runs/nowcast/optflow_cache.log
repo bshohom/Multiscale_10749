@@ -1,0 +1,99 @@
+16444 events to compute with 16 workers
+  250/16444  1 min elapsed, ~37 min left
+  500/16444  1 min elapsed, ~34 min left
+  750/16444  2 min elapsed, ~35 min left
+  1000/16444  2 min elapsed, ~33 min left
+  1250/16444  3 min elapsed, ~32 min left
+  1500/16444  3 min elapsed, ~31 min left
+  1750/16444  4 min elapsed, ~30 min left
+  2000/16444  4 min elapsed, ~30 min left
+  2250/16444  5 min elapsed, ~29 min left
+  2500/16444  5 min elapsed, ~28 min left
+  2750/16444  6 min elapsed, ~28 min left
+  3000/16444  6 min elapsed, ~27 min left
+  3250/16444  7 min elapsed, ~26 min left
+  3500/16444  7 min elapsed, ~26 min left
+  3750/16444  7 min elapsed, ~25 min left
+  4000/16444  8 min elapsed, ~25 min left
+  4250/16444  8 min elapsed, ~24 min left
+  4500/16444  9 min elapsed, ~23 min left
+  4750/16444  9 min elapsed, ~23 min left
+  5000/16444  10 min elapsed, ~23 min left
+  5250/16444  10 min elapsed, ~22 min left
+  5500/16444  11 min elapsed, ~22 min left
+  5750/16444  11 min elapsed, ~21 min left
+  6000/16444  12 min elapsed, ~20 min left
+  6250/16444  12 min elapsed, ~20 min left
+  6500/16444  13 min elapsed, ~19 min left
+  6750/16444  13 min elapsed, ~19 min left
+  7000/16444  14 min elapsed, ~18 min left
+  7250/16444  14 min elapsed, ~18 min left
+  7500/16444  15 min elapsed, ~17 min left
+  7750/16444  15 min elapsed, ~17 min left
+  8000/16444  16 min elapsed, ~16 min left
+  8250/16444  16 min elapsed, ~16 min left
+  8500/16444  17 min elapsed, ~15 min left
+  8750/16444  17 min elapsed, ~15 min left
+  9000/16444  18 min elapsed, ~14 min left
+  9250/16444  18 min elapsed, ~14 min left
+  9500/16444  19 min elapsed, ~14 min left
+  9750/16444  19 min elapsed, ~13 min left
+  10000/16444  19 min elapsed, ~13 min left
+  10250/16444  20 min elapsed, ~12 min left
+  10500/16444  20 min elapsed, ~12 min left
+  10750/16444  21 min elapsed, ~11 min left
+  11000/16444  21 min elapsed, ~11 min left
+  11250/16444  22 min elapsed, ~10 min left
+  11500/16444  22 min elapsed, ~10 min left
+  11750/16444  23 min elapsed, ~9 min left
+  12000/16444  23 min elapsed, ~9 min left
+  12250/16444  24 min elapsed, ~8 min left
+  12500/16444  24 min elapsed, ~8 min left
+  12750/16444  25 min elapsed, ~7 min left
+  13000/16444  25 min elapsed, ~7 min left
+  13250/16444  26 min elapsed, ~6 min left
+  13500/16444  26 min elapsed, ~6 min left
+  13750/16444  27 min elapsed, ~5 min left
+  14000/16444  27 min elapsed, ~5 min left
+  14250/16444  28 min elapsed, ~4 min left
+  14500/16444  28 min elapsed, ~4 min left
+  14750/16444  29 min elapsed, ~3 min left
+  15000/16444  29 min elapsed, ~3 min left
+  15250/16444  30 min elapsed, ~2 min left
+  15500/16444  30 min elapsed, ~2 min left
+  15750/16444  31 min elapsed, ~1 min left
+  16000/16444  31 min elapsed, ~1 min left
+  16250/16444  32 min elapsed, ~0 min left
+  16444/16444  32 min elapsed, ~0 min left
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+
+Pysteps configuration file found at: /home/shohom-tfc/miniconda3/envs/multiscale/lib/python3.12/site-packages/pysteps/pystepsrc
+

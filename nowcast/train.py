@@ -19,7 +19,7 @@ from pathlib import Path
 import torch
 
 from nowcast import data, evaluate
-from nowcast.models import FAMILIES, build, n_params, run_prefix
+from nowcast.models import FAMILIES, build, n_params, needs_optflow, run_prefix
 
 RUNS = Path(__file__).resolve().parents[1] / "runs" / "nowcast"
 
@@ -32,8 +32,15 @@ def main(argv=None):
     p.add_argument("--modes", type=int, default=12, help="fno: Fourier modes kept per axis")
     p.add_argument("--fno-width", type=int, default=32)
     p.add_argument("--fno-depth", type=int, default=4)
+    p.add_argument("--hybrid-base", default="plain", choices=["plain", "spiral"],
+                   help="hybrid: the U-Net that corrects the optical-flow forecast")
+    p.add_argument("--ef-base-units", type=int, default=128, help="earthformer: transformer width (published 128)")
+    p.add_argument("--ef-stem", type=int, nargs=3, default=[16, 64, 128],
+                   help="earthformer: downsampling-stem channels (published 16 64 128; last = base units)")
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch", type=int, default=8)
+    p.add_argument("--accum", type=int, default=1,
+                   help="split each batch into this many micro-batches, accumulating gradients (same update, less memory)")
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--weight-decay", type=float, default=1e-4)
     p.add_argument("--train-events", type=int, default=data.DEFAULT_COUNTS["train"])
@@ -62,13 +69,21 @@ def main(argv=None):
 
     if args.family == "fno":
         model_args = dict(family="fno", width=args.fno_width, depth=args.fno_depth, modes=args.modes, down=args.down)
+    elif args.family == "earthformer":
+        model_args = dict(family="earthformer", base_units=args.ef_base_units, stem=tuple(args.ef_stem))
+    elif args.family == "hybrid":
+        model_args = dict(family="hybrid", base=args.hybrid_base, widths=tuple(args.widths), down=args.down)
     else:
         model_args = dict(family=args.family, widths=tuple(args.widths), down=args.down)
+    optflow = needs_optflow(model_args)
     net = build(**model_args).to(device)
     train_rows = data.events("train", args.train_events, 0)
     val_rows = data.events("val", args.val_events, 0)
     g = torch.Generator().manual_seed(args.seed)
-    dl = torch.utils.data.DataLoader(data.VILWindows(train_rows), batch_size=args.batch, shuffle=True, generator=g,
+    if args.batch % args.accum:
+        p.error("--batch must be divisible by --accum")
+    micro = args.batch // args.accum
+    dl = torch.utils.data.DataLoader(data.VILWindows(train_rows, optflow=optflow), batch_size=args.batch, shuffle=True, generator=g,
                                      num_workers=args.workers, pin_memory=True, persistent_workers=True, drop_last=True)
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=args.epochs * len(dl), pct_start=0.05)
@@ -82,18 +97,22 @@ def main(argv=None):
         for x, y in dl:
             x = x.to(device, non_blocking=True).float() / 255.0
             y = y.to(device, non_blocking=True).float() / 255.0
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                pred = net(x)
-            loss = (pred.float() - y).pow(2).mean()
             opt.zero_grad(set_to_none=True)
-            loss.backward()
+            batch_loss = 0.0
+            for xm, ym in zip(x.split(micro), y.split(micro)):
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    pred = net(xm)
+                loss = (pred.float() - ym).pow(2).mean() / args.accum
+                loss.backward()
+                batch_loss += loss.item()
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             opt.step()
             sched.step()
-            total, n = total + loss.item() * len(x), n + len(x)
+            total, n = total + batch_loss * len(x), n + len(x)
         net.eval()
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            scores, _ = evaluate.evaluate(net.predict, val_rows, device, limit=args.val_windows, workers=4)
+            scores, _ = evaluate.evaluate(net.predict, val_rows, device, limit=args.val_windows, workers=4,
+                                               optflow=optflow)
         s = scores.summary()
         val_mse = s["MSE x1e3"]
         if val_mse < best:

@@ -17,3 +17,12 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+
+# CorrDiff-Mini: dataset (2 GB from NGC, plus the year split) and runs (checkpoints, samples, wandb)
+corrdiff/data/
+corrdiff/runs/
+*.mdlus
+
+# Too large for GitHub (>100 MB) / regenerable
+corrdiff/figures/slides/cache.npz
+corrdiff/tensorboard/

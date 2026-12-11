@@ -30,6 +30,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 SEVIR = ROOT / "data" / "raw" / "sevir"
 CACHE = SEVIR / "vil_full"
+OF_CACHE = SEVIR / "optflow"  # optical-flow forecasts per window (nowcast/optflow_cache.py), for the hybrid U-Net
 SIZE, N_FRAMES = 384, 49
 IN_LEN, OUT_LEN, STRIDE = 13, 12, 12
 SEQ_LEN = IN_LEN + OUT_LEN
@@ -112,11 +113,18 @@ class VILWindows(torch.utils.data.Dataset):
     Files are memory-mapped, so only the 25 frames of a window are read.
     """
 
-    def __init__(self, rows, starts=range(0, N_FRAMES - SEQ_LEN + 1, STRIDE)):
+    def __init__(self, rows, starts=range(0, N_FRAMES - SEQ_LEN + 1, STRIDE), optflow=False):
         missing = [i for i in rows.id if not (CACHE / f"{i}.npy").exists()]
         if missing:
             raise FileNotFoundError(f"{len(missing)} events not cached (first: {missing[0]}); run python -m nowcast.data")
-        self.ids, self.starts = list(rows.id), list(starts)
+        self.ids, self.starts, self.optflow = list(rows.id), list(starts), optflow
+        if optflow:  # inputs become (12 + 13, H, W): the cached optical-flow forecast, then the observed frames
+            if list(self.starts) != list(range(0, N_FRAMES - SEQ_LEN + 1, STRIDE)):
+                raise ValueError("the optical-flow cache holds the default window starts only")
+            missing = [i for i in self.ids if not (OF_CACHE / f"{i}.npy").exists()]
+            if missing:
+                raise FileNotFoundError(f"{len(missing)} events lack an optical-flow forecast (first: {missing[0]}); "
+                                        "run python -m nowcast.optflow_cache")
 
     def __len__(self):
         return len(self.ids) * len(self.starts)
@@ -128,6 +136,9 @@ class VILWindows(torch.utils.data.Dataset):
         sid, s = self.window(i)
         a = np.load(CACHE / f"{sid}.npy", mmap_mode="r")[s:s + SEQ_LEN]
         a = torch.from_numpy(np.array(a))  # copy out of the read-only memory map
+        if self.optflow:
+            of = np.load(OF_CACHE / f"{sid}.npy", mmap_mode="r")[s // STRIDE]
+            return torch.cat([torch.from_numpy(np.array(of)), a[:IN_LEN]]), a[IN_LEN:]
         return a[:IN_LEN], a[IN_LEN:]
 
 
